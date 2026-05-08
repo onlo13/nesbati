@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نِسبتي Nesbati - حاسبة النسبة الموزونة</title>
+    <meta name="description" content="احسب نسبتك الموزونة للقبول في الجامعات السعودية بدقة. اختبار الميول، قارن بين الجامعات، واكتشف التخصصات المناسبة.">
+    <meta property="og:title" content="نِسبتي - حاسبة النسبة الموزونة والميول">
+    <meta property="og:description" content="احسب نسبتك الموزونة، واكتشف ميولك الجامعية.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFDF7;
+            --card-bg: #FFFFFF;
+            --text: #1E293B;
+            --subtext: #64748B;
+            --border: #E2E8F0;
+            --input-bg: #F8FAFC;
+            --table-stripe: #F1F5F9;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            --accent: #10B981;
+            --accent-hover: #059669;
+            --accent-light: #ECFDF5;
+            --accent-rgb: 16, 185, 129;
+            --font-heading: 'Cairo', sans-serif;
+            --font-body: 'Cairo', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+        body.dark-theme {
+            --bg: #0a0a0a;
+            --card-bg: #171717;
+            --text: #FAFAFA;
+            --subtext: #A1A1AA;
+            --border: #262626;
+            --input-bg: #1a1a1a;
+            --table-stripe: #1f1f1f;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --accent: #34D399;
+            --accent-hover: #10B981;
+            --accent-light: #064E3B;
+            --accent-rgb: 52, 211, 153;
+        }
+        body.pink-theme {
+            --accent: #EC4899;
+            --accent-hover: #DB2777;
+            --accent-light: #FCE7F3;
+            --accent-rgb: 236, 72, 153;
+        }
+        body.blue-theme {
+            --accent: #3B82F6;
+            --accent-hover: #2563EB;
+            --accent-light: #EFF6FF;
+            --accent-rgb: 59, 130, 246;
+        }
+        body.purple-theme {
+            --accent: #8B5CF6;
+            --accent-hover: #7C3AED;
+            --accent-light: #F5F3FF;
+            --accent-rgb: 139, 92, 246;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            transition: background-color 0.5s, color 0.5s;
+            line-height: 1.7;
+            position: relative;
+        }
+        .main-container {
+            max-width: 960px;
+            width: 100%;
+            position: relative;
+        }
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 20;
+        }
+        .logo-link {
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            user-select: none;
+        }
+        .logo-icon {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-light);
+            border-radius: 50%;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        .logo-icon .percent-symbol {
+            position: absolute;
+            font-size: 1.2rem;
+            top: -8px;
+            right: -4px;
+            background: var(--card-bg);
+            color: var(--accent);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: var(--text);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .logo-text-en {
+            font-family: var(--font-en);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--subtext);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            display: block;
+        }
+        .logo-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .hamburger-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 30;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            position: relative;
+        }
+        .hamburger-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.2);
+        }
+        .hamburger-btn span {
+            display: block;
+            width: 22px;
+            height: 2.5px;
+            background: var(--text);
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .hamburger-btn.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+        .hamburger-btn.active span:nth-child(2) { opacity: 0; }
+        .hamburger-btn.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100vh;
+            background: var(--card-bg);
+            box-shadow: -8px 0 30px rgba(0,0,0,0.15);
+            z-index: 25;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            gap: 0.5rem;
+            border-left: 1px solid var(--border);
+        }
+        .side-menu.open { right: 0; }
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 24;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+        .menu-overlay.show { opacity: 1; pointer-events: auto; }
+        .side-menu .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.9rem 1.2rem;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text);
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            text-decoration: none;
+        }
+        .side-menu .menu-item:hover, .side-menu .menu-item.active {
+            background: var(--accent-light);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+        .side-menu .menu-divider { height: 1px; background: var(--border); margin: 0.5rem 0; }
+        .page-section { display: none; animation: fadeSlideIn 0.5s ease; }
+        .page-section.active { display: block; }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 2.5rem 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+            position: relative;
+        }
+        .card:hover { box-shadow: 0 12px 40px rgba(var(--accent-rgb), 0.1); }
+        h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; color: var(--text); }
+        .section-title { font-size: 1.6rem; text-align: center; margin-bottom: 0.4rem; color: var(--text); }
+        .section-subtitle { text-align: center; color: var(--subtext); margin-bottom: 2rem; font-size: 1rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+        .input-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .input-group label { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+        .input-group input, .input-group select {
+            padding: 0.9rem 1.1rem;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 1rem;
+            background: var(--input-bg);
+            font-family: inherit;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-light);
+            transform: translateY(-2px);
+        }
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white;
+            box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(var(--accent-rgb), 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+            box-shadow: none;
+        }
+        .btn-outline:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+        .btn-sm { padding: 0.5rem 1.2rem; font-size: 0.85rem; border-radius: 12px; }
+        .buttons-row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
+        .result-box {
+            background: var(--accent-light);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(var(--accent-rgb), 0.2);
+            margin-top: 2rem;
+            animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .result-badge {
+            display: inline-block;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            background: var(--card-bg);
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            border: 3px solid var(--accent);
+            margin: 1rem 0;
+            font-family: var(--font-heading);
+        }
+        .breakdown { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; font-weight: 600; margin-bottom: 1rem; }
+        .breakdown span {
+            background: var(--card-bg);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .uni-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+        .uni-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .uni-item:hover { border-color: var(--accent); background: var(--accent-light); transform: translateX(-4px); }
+        .uni-item .arrow { font-size: 1.2rem; color: var(--accent); }
+        .college-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+        .college-badge {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .college-badge:hover, .college-badge.selected { background: var(--accent); color: white; border-color: var(--accent); transform: scale(1.03); }
+        .major-item {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .major-item:last-child { border-bottom: none; }
+        .major-status {
+            font-weight: 700;
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        .major-status.accepted { background: #D1FAE5; color: #065F46; }
+        .major-status.rejected { background: #FEE2E2; color: #991B1B; }
+        .quiz-question {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            transition: 0.2s;
+        }
+        .quiz-question:hover { border-color: var(--accent); }
+        .quiz-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin: 0.3rem 0.6rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .meaning-box {
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: var(--accent-light);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            display: none;
+            border-right: 4px solid var(--accent);
+        }
+        .color-options { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin: 1.5rem 0; }
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .color-option:hover { transform: scale(1.15); }
+        .color-option.selected { border-color: var(--text); box-shadow: 0 0 0 4px var(--accent-light); }
+        .color-option.green { background: #10B981; }
+        .color-option.pink { background: #EC4899; }
+        .color-option.blue { background: #3B82F6; }
+        .color-option.purple { background: #8B5CF6; }
+        .footer-credit {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: var(--subtext);
+            opacity: 0.7;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .footer-credit:hover { opacity: 1; }
+        .dev-card { text-align: center; padding: 2rem; }
+        .dev-card .dev-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .hidden { display: none !important; }
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            z-index: 999;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: slideDown 0.5s ease forwards;
+        }
+        @keyframes slideDown {
+            from { top: -80px; opacity: 0; }
+            to { top: 20px; opacity: 1; }
+        }
+        .toast.error { background: #EF4444; color: white; }
+        .toast.success { background: #10B981; color: white; }
+
+        @media (max-width: 768px) {
+            .card { padding: 1.8rem 1.2rem; }
+            .logo-icon { width: 44px; height: 44px; font-size: 1.8rem; }
+            .logo-text { font-size: 1.3rem; }
+            .result-badge { font-size: 2.2rem; padding: 0.6rem 1.5rem; }
+        }
+    </style>
+</head>
+<body class="green-theme">
+
+<div class="menu-overlay" id="menuOverlay"></div>
+<nav class="side-menu" id="sideMenu">
+    <div style="text-align:center; margin-bottom:1rem; font-weight:800; font-size:1.3rem; color:var(--accent);">
+        نِسبتي <span style="font-family:var(--font-en);">Nesbati</span>
+    </div>
+    <div class="menu-divider"></div>
+    <div class="menu-item active" data-page="home">🏠 الصفحة الرئيسية</div>
+    <div class="menu-item" data-page="universities">🎓 الجامعات والتخصصات</div>
+    <div class="menu-item" data-page="quiz">🧠 اختبار تحديد الميول</div>
+    <div class="menu-divider"></div>
+    <div class="menu-item" data-page="about">📖 من نحن</div>
+    <div class="menu-item" data-page="settings">⚙️ الإعدادات</div>
+</nav>
+
+<div class="main-container">
+    <header class="app-header">
+        <a class="logo-link" onclick="navigateTo('home')" title="العودة للصفحة الرئيسية">
+            <div class="logo-icon">ن<span class="percent-symbol">%</span></div>
+            <div class="logo-group">
+                <span class="logo-text">نِسبتي</span>
+                <span class="logo-text-en">Nesbati</span>
+            </div>
+        </a>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="القائمة">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <section class="page-section active" id="page-home">
+        <div class="card">
+            <h1 class="section-title">🎓 حاسبة النسبة الموزونة</h1>
+            <p class="section-subtitle">أدخل درجاتك، اختر الجامعة المناسبة، واكتشف التخصصات المتاحة</p>
+            <div class="input-group" style="margin-bottom:1.2rem;">
+                <label for="universitySelect">اختر الجامعة</label>
+                <select id="universitySelect"><option value="">-- اختر جامعة --</option></select>
+            </div>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>📘 النسبة التراكمية للثانوية (%)</label>
+                    <input type="number" id="highSchool" placeholder="مثال: 95.5" min="0" max="100" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>📝 درجة القدرات العامة (%)</label>
+                    <input type="number" id="qudurat" placeholder="مثال: 80" min="0" max="100" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>📚 درجة التحصيلي (%)</label>
+                    <input type="number" id="tahsili" placeholder="مثال: 85" min="0" max="100" step="0.01">
+                </div>
+            </div>
+            <p class="section-subtitle" style="margin-top:1rem;font-size:0.85rem;">⚡ سيتم الحساب تلقائياً</p>
+            <div class="buttons-row">
+                <button class="btn" id="calculateBtn">✨ احسب النسبة</button>
+                <button class="btn btn-outline" id="resetBtn">🔄 إعادة تعيين</button>
+            </div>
+            <div id="resultAreaMain" class="result-box hidden">
+                <h2>📊 نسبتك الموزونة</h2>
+                <div class="result-badge" id="resultPercentage">0%</div>
+                <div class="breakdown" id="breakdownText"></div>
+                <div id="collegeHint" style="margin-top:1rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة من نحن -->
+    <section class="page-section" id="page-about">
+        <div class="card" style="text-align:center;">
+            <h2 class="section-title">📖 من نحن؟</h2>
+            <p style="line-height:2; margin-top:1.5rem; font-size:1.05rem;">
+                "لأنني طالب ثانوي وأعيش نفس التوتر والحيرة في حساب النسب والبحث عن الجامعات، قررت بناء منصة نِسبتي. هذا الموقع صُنع بحب وشغف ليختصر عليك ساعات من البحث اليدوي والحسابات المعقدة. هنا تقدر تحسب موزونتك، تعرف الجامعات اللي تقبلك، وحتى تكتشف التخصص اللي يناسب شخصيتك عبر اختبار الميول. نِسبتي مو مجرد كود برمجي، هو أداة من طالب.. إلى كل الطلاب، لمساعدتكم في تحقيق أحلامكم الجامعية."
+            </p>
+            <button class="btn btn-outline btn-sm" style="margin-top:2rem;" onclick="navigateTo('home')">🔙 العودة للرئيسية</button>
+        </div>
+    </section>
+
+    <!-- صفحة الجامعات -->
+    <section class="page-section" id="page-universities">
+        <div class="card">
+            <h2 class="section-title">🎓 الجامعات والتخصصات</h2>
+            <p class="section-subtitle">اختر المنطقة ثم الجامعة ثم الكلية لعرض التخصصات ونسب القبول</p>
+            <div class="input-group" style="margin-bottom:1rem;">
+                <label>📍 اختر المنطقة</label>
+                <select id="regionSelect">
+                    <option value="all">🌍 جميع المناطق</option>
+                    <option value="riyadh">الرياض</option>
+                    <option value="makkah">مكة المكرمة</option>
+                    <option value="madinah">المدينة المنورة</option>
+                    <option value="qassim">القصيم</option>
+                    <option value="eastern">الشرقية</option>
+                    <option value="asir">عسير</option>
+                    <option value="tabuk">تبوك</option>
+                    <option value="hail">حائل</option>
+                    <option value="north">الحدود الشمالية</option>
+                    <option value="jazan">جازان</option>
+                    <option value="najran">نجران</option>
+                    <option value="baha">الباحة</option>
+                    <option value="jowf">الجوف</option>
+                </select>
+            </div>
+            <div id="uniListContainer" class="uni-list"></div>
+            <div id="collegeContainer" style="margin-top:1rem;"></div>
+            <div id="majorContainer" style="margin-top:1rem;"></div>
+            <div class="input-group hidden" id="userScoreInput" style="margin-top:1.5rem;">
+                <label>🔍 أدخل نسبتك الموزونة لمقارنتها (اختياري)</label>
+                <input type="number" id="userWeightedScore" placeholder="مثال: 88.5" min="0" max="100" step="0.01">
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة اختبار الميول -->
+    <section class="page-section" id="page-quiz">
+        <div class="card" id="quizCard">
+            <h2 class="section-title">🧠 اختبار تحديد الميول الجامعي</h2>
+            <p class="section-subtitle">أجب عن 50 سؤالاً بصدق لتحديد ميولك المهنية المناسبة لاختيار تخصصك الجامعي</p>
+            <div id="quizContainer"></div>
+            <button class="btn" style="width:100%;" id="quizSubmitBtn">📊 أظهر النتائج النهائية</button>
+            <div id="quizResults" class="result-box hidden"></div>
+        </div>
+    </section>
+
+    <!-- صفحة الإعدادات -->
+    <section class="page-section" id="page-settings">
+        <div class="card" style="text-align:center;">
+            <h2 class="section-title">⚙️ الإعدادات</h2>
+            <h3 style="margin-top:1.5rem;">🎨 ألوان الواجهة</h3>
+            <div class="color-options">
+                <div class="color-option green selected" data-theme="green" title="الأخضر (الافتراضي)"></div>
+                <div class="color-option pink" data-theme="pink" title="الوردي"></div>
+                <div class="color-option blue" data-theme="blue" title="الأزرق"></div>
+                <div class="color-option purple" data-theme="purple" title="البنفسجي"></div>
+            </div>
+            <h3 style="margin-top:1.5rem;">🌓 الوضع الليلي / النهاري</h3>
+            <button class="btn btn-outline" id="darkModeToggle">🌙 تبديل الوضع الليلي</button>
+            <p style="margin-top:1rem; color:var(--subtext);">الوضع الحالي: <strong id="modeStatus">نهاري (أبيض لؤلؤي)</strong></p>
+        </div>
+    </section>
+
+    <footer class="footer-credit" id="footerCredit" title="اضغط للتعرف على المطور">
+        صُنع بواسطة: حكيم بن فهد الرشيد
+    </footer>
+    <div id="devInfo" class="dev-card hidden">
+        <div class="dev-icon">👨‍💻</div>
+        <h2>حكيم بن فهد الرشيد</h2>
+        <p style="color:var(--subtext); margin-top:0.5rem;">
+            طالب ثانوي يطمح ليكون في مجال تقنية المعلومات (IT)،<br>
+            وهو الآن في طور التدرب على البرمجة وهذا العمل هو الثالث.<br>
+            وقد بُذلت فيه ساعات كبيرة جداً، ويتمنى حكيم أن هذا العمل قد نال على إعجابكم 🌹
+        </p>
+        <p style="margin-top:1.2rem; font-weight:700;">
+            📲 للتواصل واتساب:
+            <a href="https://wa.me/966556468959" target="_blank" style="color:var(--accent); text-decoration:none;">
+                966556468959+
+            </a>
+        </p>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ==================== بيانات الجامعات حسب المنطقة ====================
+    const universitiesByRegion = {
+        riyadh: [
+            { id: 'ksu', name: 'جامعة الملك سعود', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'imam-sci', name: 'جامعة الإمام محمد بن سعود (المسار العلمي)', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'imam-art', name: 'جامعة الإمام محمد بن سعود (المسار الإنساني)', weights: { high: 60, qudurat: 40, tahsili: 0 } },
+            { id: 'ksu-hs', name: 'جامعة الملك سعود للعلوم الصحية', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'pn', name: 'جامعة الأميرة نورة', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'yamamah', name: 'جامعة اليمامة (أهلية)', weights: { high: 50, qudurat: 50, tahsili: 0 } },
+            { id: 'alfaisal', name: 'جامعة الفيصل (أهلية)', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+        ],
+        makkah: [
+            { id: 'kau', name: 'جامعة الملك عبدالعزيز', weights: { high: 40, qudurat: 30, tahsili: 30 } },
+            { id: 'uqu', name: 'جامعة أم القرى', weights: { high: 40, qudurat: 30, tahsili: 30 } },
+            { id: 'ju', name: 'جامعة جدة', weights: { high: 30, qudurat: 40, tahsili: 30 } },
+            { id: 'tu', name: 'جامعة الطائف', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'effat', name: 'جامعة عفت (أهلية)', weights: { high: 50, qudurat: 50, tahsili: 0 } },
+        ],
+        madinah: [
+            { id: 'taibah', name: 'جامعة طيبة', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'islamic', name: 'الجامعة الإسلامية', weights: { high: 50, qudurat: 50, tahsili: 0 } },
+        ],
+        qassim: [
+            { id: 'qassim', name: 'جامعة القصيم', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'sra', name: 'جامعة سليمان الراجحي (أهلية)', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+        ],
+        eastern: [
+            { id: 'kfupm', name: 'جامعة الملك فهد للبترول والمعادن', weights: { high: 10, qudurat: 50, tahsili: 40 } },
+            { id: 'iau', name: 'جامعة الإمام عبدالرحمن بن فيصل', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'kfu', name: 'جامعة الملك فيصل', weights: { high: 30, qudurat: 30, tahsili: 40 } },
+            { id: 'psu', name: 'جامعة الأمير سلطان (أهلية)', weights: { high: 50, qudurat: 50, tahsili: 0 } },
+            { id: 'pmu', name: 'جامعة الأمير محمد بن فهد (أهلية)', weights: { high: 50, qudurat: 50, tahsili: 0 } },
+        ],
+        asir: [{ id: 'kku', name: 'جامعة الملك خالد', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+        tabuk: [{ id: 'tabuk', name: 'جامعة تبوك', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+        hail: [{ id: 'hail', name: 'جامعة حائل', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+        north: [{ id: 'nbu', name: 'جامعة الحدود الشمالية', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+        jazan: [{ id: 'jazan', name: 'جامعة جازان', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+        najran: [{ id: 'nu', name: 'جامعة نجران', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+        baha: [{ id: 'bu', name: 'جامعة الباحة', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+        jowf: [{ id: 'uoj', name: 'جامعة الجوف', weights: { high: 30, qudurat: 30, tahsili: 40 } }],
+    };
+
+    // ==================== بيانات الكليات والتخصصات (موسّعة) ====================
+    const collegesData = {
+        // جامعة الملك سعود
+        ksu: {
+            'كلية الطب': { 'الطب والجراحة': 94.10 },
+            'كلية طب الأسنان': { 'طب الأسنان': 91.35 },
+            'كلية الصيدلة': { 'الصيدلة': 76.00 },
+            'كلية العلوم الطبية التطبيقية': {
+                'دكتور بصريات': 72.15, 'علوم الأشعة': 74.60, 'رعاية الأسنان': 70.00,
+                'المختبرات الإكلينيكية': 71.85, 'علاج علل النطق والسمع': 70.25,
+                'العلاج الطبيعي': 74.35, 'التغذية السريرية': 70.00, 'الهندسة الطبية الحيوية': 79.90,
+                'تقنية أسنان': 70.00, 'علوم صحة المجتمع': 70.00, 'العلاج التنفسي': 80.90,
+                'العلاج الوظيفي': 72.00, 'الخدمات الطبية الطارئة': 76.10
+            },
+            'كلية الهندسة': { 'الهندسة (عام بعد السنة الأولى)': 88.85 },
+            'كلية علوم الحاسب والمعلومات': {
+                'هندسة البرمجيات': 96.95, 'هندسة الحاسب': 92.70,
+                'علوم الحاسب': 95.50, 'نظم المعلومات': 94.10
+            },
+            'كلية العمارة والتخطيط': { 'عمارة وعلوم بناء': 86.85, 'التخطيط العمراني': 87.55 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال (عام بعد السنة الأولى)': 88.30 },
+            'كلية العلوم': {
+                'الكيمياء': 73.40, 'الرياضيات': 81.60, 'الرياضيات الاكتوارية والمالية': 88.10,
+                'الأحياء الدقيقة': 71.15, 'الفيزياء': 78.45, 'الإحصاء': 84.30,
+                'بحوث العمليات': 83.75, 'الجيولوجيا': 75.30, 'الجيوفيزياء': 82.75,
+                'الكيمياء الحيوية': 78.00, 'علم الحيوان': 70.00, 'علم النبات': 70.00
+            },
+            'كلية علوم الأغذية والزراعة': {
+                'علوم الأغذية وتغذية الإنسان': 72.90, 'الإنتاج الحيواني': 70.00,
+                'الهندسة الزراعية': 85.35, 'الاقتصاد التطبيقي': 78.55,
+                'علوم الإنتاج النباتي': 70.00, 'وقاية النبات': 70.00
+            },
+            'كلية العلوم الإنسانية والاجتماعية': {
+                'اللغة العربية': 3.00, 'اللغة الإنجليزية': 3.00, 'الجغرافيا': 3.00,
+                'التاريخ': 3.00, 'الدراسات الاجتماعية': 3.00, 'علم الاجتماع': 3.00,
+                'الإعلام': 4.25, 'علم المعلومات': 3.53
+            },
+            'كلية التربية': { 'أخصائي نفسي': 3.34, 'الدراسات الإسلامية': 3.00, 'الدراسات القرآنية': 3.00 },
+            'كلية الحقوق والعلوم السياسية': { 'الحقوق': 4.70, 'العلوم السياسية': 4.63 },
+            'كلية اللغات وعلومها': {
+                'اللغة الإنجليزية والترجمة': 3.04, 'اللغة الإنجليزية وآدابها': 3.00,
+                'اللغة الفرنسية والترجمة': 3.00, 'اللغة الصينية والترجمة': 3.28,
+                'اللغة التركية والترجمة': 3.00, 'اللغة اليابانية والترجمة': 3.00,
+                'اللغة الإسبانية والترجمة': 3.00
+            },
+            'كلية السياحة والآثار': {
+                'الآثار': 3.61, 'إدارة موارد التراث والإرشاد السياحي': 3.86,
+                'الإدارة السياحية والفندقية': 4.20
+            },
+            'كلية الفنون': { 'الفنون (عام)': 3.00 },
+            'كلية علوم الرياضة': { 'علوم الرياضة والنشاط البدني': 3.00 },
+        },
+        // جامعة الإمام محمد بن سعود (علمي)
+        'imam-sci': {
+            'كلية الطب': { 'الطب والجراحة': 97.68 },
+            'كلية التمريض': { 'التمريض': 91.70 },
+            'كلية الهندسة': { 'الهندسة (مدنية، معمارية، كهربائية، ميكانيكية، كيميائية)': 91.60 },
+            'كلية علوم الحاسب والمعلومات': { 'علوم حاسب، نظم معلومات، تقنية معلومات': 92.70 },
+            'كلية العلوم': { 'رياضيات، فيزياء، كيمياء، أحياء': 89.85 },
+            'كلية الاقتصاد والعلوم الإدارية': { 'محاسبة، إدارة أعمال، اقتصاد، تمويل، تأمين': 89.10 },
+        },
+        // جامعة الإمام محمد بن سعود (إنساني)
+        'imam-art': {
+            'كلية الشريعة': { 'الفقه، أصول الفقه، الثقافة الإسلامية': 87.45 },
+            'كلية أصول الدين': { 'القرآن وعلومه، العقيدة، السنة وعلومها': 86.50 },
+            'كلية اللغة العربية': { 'اللغة العربية وآدابها': 85.25 },
+            'كلية اللغات والترجمة': { 'اللغة الإنجليزية، الترجمة': 86.85 },
+            'كلية الاتصال والإعلام': { 'صحافة، علاقات عامة، إذاعة وتلفزيون': 88.00 },
+            'كلية العلوم الاجتماعية': { 'علم نفس، اجتماع، خدمة اجتماعية، تاريخ': 86.35 },
+            'كلية المجتمع': { 'دبلومات: برمجة، شبكات، إدارة أعمال، محاسبة، تسويق': 84.25 },
+        },
+        // جامعة الملك سعود للعلوم الصحية
+        'ksu-hs': {
+            'كلية الطب': { 'الطب والجراحة': 95.00 },
+            'كلية طب الأسنان': { 'طب الأسنان': 93.50 },
+            'كلية الصيدلة': { 'دكتور صيدلة': 91.00 },
+            'كلية التمريض': { 'التمريض': 87.00 },
+            'كلية العلوم الطبية التطبيقية': { 'العلوم الطبية التطبيقية': 88.00 },
+        },
+        // جامعة الأميرة نورة
+        pn: {
+            'كلية الطب البشري': { 'الطب والجراحة': 95.50 },
+            'كلية طب الأسنان': { 'طب وجراحة الفم والأسنان': 94.00 },
+            'كلية الصيدلة': { 'دكتور صيدلة': 91.50 },
+            'كلية الصحة وعلوم التأهيل': {
+                'العلاج الطبيعي': 88.00, 'العلاج الوظيفي': 86.00, 'التثقيف الصحي': 84.00,
+                'التغذية الإكلينيكية': 85.00, 'علوم الوبائيات': 83.00, 'علم النفس الإكلينيكي': 87.00,
+                'الأشعة التشخيصية': 86.50, 'السمع والتوازن': 84.50, 'أمراض التخاطب والبلع': 85.50,
+                'الرعاية التنفسية': 86.00, 'تقنيات الطب النووي': 85.00
+            },
+            'كلية التمريض': { 'التمريض': 84.00, 'القبالة': 83.00 },
+            'كلية الهندسة': { 'الهندسة الكهربائية': 85.00, 'الهندسة الصناعية والنظم': 84.50, 'الهندسة الطبية الحيوية': 87.00 },
+            'كلية علوم الحاسب والمعلومات': {
+                'علوم الحاسبات': 90.00, 'علوم الذكاء الاصطناعي': 91.00, 'هندسة البرمجيات': 90.50,
+                'تقنية المعلومات': 88.00, 'الأمن السيبراني': 91.00, 'علم البيانات وتحليلها': 89.50,
+                'نظم المعلومات': 87.00, 'إنترنت الأشياء': 88.50
+            },
+            'كلية إدارة الأعمال': {
+                'الإدارة': 86.00, 'التسويق': 85.00, 'إدارة سلاسل الإمداد': 84.00,
+                'التكنولوجيا المالية': 87.00, 'إدارة الموارد البشرية': 84.50,
+                'الاقتصاد': 85.00, 'الاقتصاد المالي': 86.00, 'المحاسبة': 86.50
+            },
+            'كلية العلوم': {
+                'الفيزياء': 78.00, 'الفيزياء الطبية': 82.00, 'الأحياء': 79.00,
+                'العلوم البيئية': 77.00, 'الكيمياء': 78.50, 'المعلوماتية الحيوية': 81.00,
+                'علم الإحصاء التطبيقي': 80.00, 'الرياضيات الاكتوارية والمالية': 82.50,
+                'علوم وهندسة المواد': 80.50
+            },
+            'كلية العلوم الإنسانية والاجتماعية': {
+                'الدراسات الإسلامية': 78.00, 'اللغة العربية': 77.00, 'التاريخ': 76.00,
+                'الصحافة الرقمية': 81.00, 'الآثار والمتاحف': 77.50, 'الإرشاد السياحي': 78.00,
+                'الجغرافيا': 76.50, 'علم المعلومات': 79.00, 'الخدمة الاجتماعية': 78.50
+            },
+            'كلية التصاميم والفنون': {
+                'التصميم الجرافيكي والوسائط الرقمية': 85.00, 'صناعة الأفلام والرسوم المتحركة': 84.00,
+                'التصميم الداخلي': 84.50, 'تصميم المنتجات': 83.00, 'الفنون البصرية': 82.00,
+                'تصميم الأزياء والنسيج': 83.50, 'التصوير الضوئي': 82.50, 'الفنون الأدائية': 81.00
+            },
+            'كلية القانون': { 'القانون': 86.00 },
+            'كلية اللغات': { 'الترجمة (الإنجليزية)': 83.00, 'الترجمة (الفرنسية)': 81.00, 'اللغويات التطبيقية': 80.00, 'الأدب الإنجليزي': 81.50, 'اللغة الصينية': 80.50 },
+        },
+        // جامعة الملك فهد للبترول والمعادن
+        kfupm: {
+            'كلية الهندسة والفيزياء': {
+                'هندسة الطيران والفضاء': 93.50, 'الهندسة الكهربائية': 92.00,
+                'الهندسة الميكانيكية': 91.50, 'الفيزياء': 90.00, 'هندسة التحكم والقياس': 91.00
+            },
+            'كلية الكيميائيات والمواد': {
+                'الهندسة الكيميائية': 92.00, 'علوم وهندسة المواد': 90.50,
+                'الكيمياء': 89.00, 'الهندسة الحيوية': 91.50
+            },
+            'كلية التصميم والبيئة العمرانية': {
+                'الهندسة المدنية': 90.00, 'الهندسة المعمارية': 89.50,
+                'التصميم المتكامل': 88.00, 'المدن الذكية والمستدامة': 89.00,
+                'علوم وهندسة البيئة': 88.50
+            },
+            'كلية الحوسبة والرياضيات': {
+                'علوم الحاسب الآلي': 93.00, 'هندسة البرمجيات': 93.50,
+                'هندسة الحاسب الآلي': 92.50, 'الهندسة الصناعية والنظم': 91.00,
+                'الرياضيات': 88.00, 'العلوم الاكتوارية والرياضيات المالية': 89.50
+            },
+            'كلية هندسة البترول وعلوم الأرض': {
+                'هندسة البترول': 94.00, 'الجيوفيزياء': 90.00,
+                'الجيولوجيا': 89.50, 'علوم وهندسة التعدين': 90.50
+            },
+            'كلية الأعمال': {
+                'إدارة الموارد البشرية': 88.00, 'الإدارة المالية': 89.00,
+                'التسويق': 88.50, 'المحاسبة': 89.50, 'نظم المعلومات الإدارية': 88.50
+            },
+        },
+        // جامعة الملك عبدالعزيز
+        kau: {
+            'كلية الطب': { 'الطب والجراحة': 93.80, 'طب الأسرة والمجتمع': 93.50, 'الطب الشرعي وعلم السموم': 93.00, 'الأشعة السينية': 93.20, 'علم الأحياء المجهري': 92.80, 'أمراض النساء والتوليد': 93.00, 'الأنف والأذن والحنجرة': 92.50, 'التخدير والعناية المركزة': 93.00, 'طب العيون': 93.50, 'طب العظام': 93.00, 'الطب الباطني': 93.20, 'علم الأمراض': 92.00, 'الأمراض الوراثية': 92.50, 'المسالك البولية': 92.80 },
+            'كلية الهندسة': {
+                'هندسة الطيران': 91.00, 'الهندسة الكيميائية': 89.50, 'الهندسة الصناعية': 88.00,
+                'الهندسة النووية': 90.00, 'الهندسة الكهربائية': 88.50, 'هندسة الحاسب الآلي': 90.50,
+                'هندسة البترول والتعدين': 91.50, 'هندسة الإنتاج والتصميم الميكانيكي': 88.00,
+                'الهندسة المدنية': 87.50, 'تقنيات الهندسة الحرارية وتحلية المياه': 88.00
+            },
+            'كلية العلوم الطبية التطبيقية': {
+                'العلاج الطبيعي': 87.00, 'التغذية الإكلينيكية': 85.00,
+                'الأشعة التشخيصية': 86.50, 'المختبرات الطبية': 85.50
+            },
+            'كلية الصيدلة': { 'علوم الأدوية': 90.00, 'النواتج الطبيعية': 89.00, 'الصيدلة السريرية': 91.00, 'الصيدلانيات': 89.50, 'الكيمياء الصيدلية': 89.00 },
+            'كلية الحاسبات والمعلومات': { 'علوم الحاسب': 91.00, 'نظم المعلومات': 89.00 },
+            'كلية العلوم': {
+                'الإحصاء': 85.00, 'الرياضيات': 84.00, 'الأحياء': 83.00,
+                'الفيزياء': 82.00, 'الكيمياء الحيوية': 84.50, 'الكيمياء العضوية': 83.50,
+                'الكيمياء التحليلية': 83.00, 'العلوم الفلكية': 84.00, 'الأرصاد والمحيطات والكيمياء': 82.50
+            },
+            'كلية علوم الأرض': {
+                'جيولوجيا البترول': 86.00, 'الجيولوجيا الهندسية': 85.00,
+                'البنائية والاستشعار عن بعد': 84.00, 'المعادن والصخور': 83.50,
+                'الهيدروجيولوجيا': 84.00, 'الثروة المعدنية': 85.00,
+                'الجيوفيزياء': 85.50, 'الجيولوجيا البنائية': 84.50, 'جيولوجيا المياه': 84.00
+            },
+            'كلية علوم البحار': { 'الجيولوجيا البحرية': 83.00, 'الكيمياء البحرية': 82.00, 'الفيزياء البحرية': 82.50, 'الأحياء البحرية': 83.00 },
+            'كلية تصاميم البيئة': { 'التخطيط الإقليمي والحضري': 84.00, 'الجيوماتكس': 83.50, 'العمارة البيئية': 85.00, 'الهندسة المعمارية': 86.00 },
+            'كلية الاقتصاد والإدارة': { 'المحاسبة': 85.00, 'إدارة الأعمال': 86.00, 'الإدارة العامة': 85.50, 'العلوم السياسية': 84.00, 'الاقتصاد': 84.50 },
+            'كلية الآداب والعلوم الإنسانية': {
+                'التاريخ': 78.00, 'علم النفس': 80.00, 'الدراسات الإسلامية': 79.00,
+                'الجغرافيا': 78.50, 'علم الاجتماع والخدمة الاجتماعية': 79.50,
+                'الجغرافيا والمعلومات الجغرافية': 80.00, 'آداب اللغات الأوروبية': 81.00,
+                'العلاقات العامة': 81.50, 'مهارات التواصل': 80.50,
+                'اللغة الإنجليزية': 82.00, 'آداب اللغة العربية': 79.00
+            },
+            'كلية الإعلام': { 'الصحافة': 82.00, 'الإخراج والتصميم': 83.00, 'العلاقات العامة': 82.50, 'الاتصال التسويقي': 83.50 },
+            'كلية الحقوق': { 'القانون العام': 84.00, 'القانون الخاص': 84.50 },
+        },
+        // جامعة أم القرى
+        uqu: {
+            'كلية الطب': { 'الطب والجراحة': 98.50 },
+            'كلية طب الأسنان': { 'طب الأسنان': 98.46 },
+            'كلية الصيدلة': { 'دكتور صيدلي': 97.30 },
+            'كلية التمريض': { 'التمريض': 97.30 },
+            'كلية العلوم الطبية التطبيقية': { 'العلوم الطبية التطبيقية': 96.38 },
+            'كلية الصحة العامة': { 'الصحة العامة والمعلوماتية الصحية': 96.00 },
+            'كلية الهندسة': { 'الهندسة': 94.24, 'العمارة والتخطيط': 94.24 },
+            'كلية الحاسب الآلي': { 'علوم الحاسب': 94.22 },
+            'كلية الإدارة والاقتصاد': {
+                'إدارة الأعمال': 95.36, 'المحاسبة': 94.55, 'الأعمال المصرفية والتمويل': 94.31,
+                'الاقتصاد': 94.09, 'التسويق': 94.04, 'السياحة والفندقة': 94.08
+            },
+            'كلية العلوم': {
+                'الفيزياء الطبية': 95.63, 'الكيمياء الصناعية': 93.66,
+                'الأحياء الدقيقة': 91.85, 'الرياضيات المالية والاكتوارية': 93.20,
+                'الكيمياء': 93.25, 'الفيزياء': 92.54, 'علوم بيئية': 92.36,
+                'الرياضيات': 91.85, 'الأحياء': 93.70
+            },
+            'كلية الشريعة والدراسات الإسلامية': { 'الشريعة': 91.32 },
+            'كلية الدعوة وأصول الدين': { 'الدعوة والثقافة الإسلامية': 89.90, 'الكتاب والسنة': 89.69, 'العقيدة': 89.44, 'القراءات': 89.22 },
+            'كلية اللغة العربية وآدابها': { 'اللغة والنحو والصرف': 90.77, 'الأدب': 90.40, 'البلاغة والنقد': 90.00 },
+            'كلية العلوم الاجتماعية': { 'الإعلام': 92.89, 'الخدمة الاجتماعية': 92.54, 'الجغرافيا': 91.64, 'التاريخ والآثار': 91.69, 'اللغة الإنجليزية': 87.87 },
+            'كلية التصاميم والفنون': { 'التصميم الجرافيكي': 95.50, 'التصميم الداخلي': 93.19, 'تصميم الأزياء': 92.90, 'تصميم المنتجات': 93.49, 'الفنون البصرية': 93.19 },
+            'كلية التربية': { 'الطفولة المبكرة': 94.70, 'علم النفس': 94.70, 'علوم الرياضة': 88.54 },
+        },
+        // جامعة جدة
+        ju: {
+            'كلية الهندسة': { 'الهندسة الصناعية': 80.5, 'الهندسة الكهربائية': 81.2, 'الهندسة الميكانيكية': 80.8 },
+            'كلية علوم وهندسة الحاسب': {
+                'علوم الحاسب الآلي': 83.0, 'تقنية المعلومات': 82.5, 'الأمن السيبراني': 84.5,
+                'الذكاء الاصطناعي': 85.0, 'علوم البيانات': 84.0, 'هندسة البرمجيات': 83.8
+            },
+            'كلية العلوم': { 'الكيمياء الحيوية التطبيقية': 81.5, 'الرياضيات التطبيقية': 80.0 },
+            'كلية الطب': { 'الطب والجراحة': 89.5 },
+            'كلية التمريض': { 'التمريض': 84.0 },
+            'كلية العلوم الطبية التطبيقية': { 'العلاج الطبيعي': 85.0, 'المختبرات الطبية': 83.5 },
+            'كلية الصحة العامة': { 'الصحة العامة': 82.0 },
+            'كلية الآداب والعلوم الإنسانية': {
+                'اللغة العربية': 78.0, 'اللغة الإنجليزية': 79.5, 'التاريخ': 76.5,
+                'الإعلام والعلاقات العامة': 80.0, 'الدراسات الإسلامية': 77.0
+            },
+            'كلية القانون': { 'القانون': 81.0 },
+            'كلية السياحة والآثار': { 'السياحة والإدارة الفندقية': 76.0 },
+            'كلية التصاميم والفنون': { 'التصميم الجرافيكي': 78.5 },
+            'كلية الأعمال': {
+                'إدارة الأعمال': 82.0, 'المحاسبة': 81.5, 'التمويل': 80.8,
+                'نظم المعلومات الإدارية': 81.0, 'إدارة الموارد البشرية': 79.5
+            },
+            'كلية علوم الرياضة': { 'الرياضة وعلوم الحركة': 77.5 },
+        },
+        // جامعة الطائف
+        tu: {
+            'كلية الطب': { 'الطب والجراحة': 92.75 },
+            'كلية الصيدلة': { 'الصيدلة': 88.18 },
+            'كلية التمريض': { 'التمريض العام': 84.53 },
+            'كلية العلوم الطبية التطبيقية': {
+                'علوم الأشعة': 84.47, 'العلاج الطبيعي': 82.82,
+                'علوم المختبرات الإكلينيكية': 82.73
+            },
+            'كلية الهندسة': {
+                'الهندسة الصناعية': 82.98, 'الهندسة الميكانيكية': 81.49,
+                'الهندسة الكهربائية': 81.24, 'الهندسة المعمارية': 81.06, 'الهندسة المدنية': 80.66
+            },
+            'كلية الحاسب': { 'هندسة الحاسب': 78.96, 'علوم الحاسب': 76.29, 'تقنية المعلومات': 75.66 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال': 78.95, 'المحاسبة': 75.71, 'التسويق': 75.70, 'نظم المعلومات الإدارية': 80.23, 'قسم الاقتصاد': 72.04 },
+            'كلية الشريعة': { 'الشريعة': 78.83, 'الدراسات الإسلامية': 74.39, 'القرآن وعلومه': 73.58, 'القراءات': 71.84, 'الأنظمة': 84.39 },
+            'كلية الآداب': { 'اللغة العربية': 73.50, 'اللغة الإنجليزية': 72.00, 'الإعلام وعلوم الاتصال': 79.68, 'علم النفس': 80.82 },
+            'كلية العلوم': {
+                'الأحياء (عامة)': 71.92, 'الأحياء (دقيقة)': 71.40, 'التقنية الحيوية': 70.95,
+                'الأحياء (حيوان)': 70.07, 'الرياضيات والإحصاء': 70.06,
+                'الأحياء (نبات)': 70.04, 'الكيمياء': 70.03, 'الفيزياء': 70.00, 'علوم الرياضة': 84.16
+            },
+            'كلية التصاميم': { 'التصميم الداخلي': 73.12, 'الفنون': 75.12, 'علوم الغذاء والتغذية': 75.62 },
+        },
+        // جامعة طيبة
+        taibah: {
+            'كلية الطب': { 'الطب والجراحة': 97.50 },
+            'كلية طب الأسنان': { 'طب الأسنان': 96.50 },
+            'كلية الصيدلة': { 'الصيدلة': 95.00 },
+            'كلية علوم التأهيل الطبي': { 'العلاج الطبيعي': 94.50, 'العلاج النفسي (الإكلينيكي)': 97.05 },
+            'كلية التمريض': { 'التمريض': 90.50 },
+            'كلية العلوم الطبية التطبيقية': { 'المختبرات السريرية': 91.50, 'التغذية السريرية': 90.50, 'تقنية الأشعة التشخيصية': 92.50 },
+            'كلية الهندسة': { 'الهندسة الكهربائية': 88.50, 'الهندسة الميكانيكية': 86.50, 'الهندسة المدنية': 87.50, 'الهندسة الصناعية': 87.50 },
+            'كلية علوم وهندسة الحاسب': {
+                'علوم الحاسب الآلي': 93.85, 'نظم المعلومات': 90.50,
+                'الذكاء الاصطناعي': 93.00, 'الأمن السيبراني': 94.00, 'علم البيانات وتحليلها': 91.50
+            },
+            'كلية العلوم': { 'الرياضيات': 84.50, 'الفيزياء': 89.90, 'الكيمياء': 87.80, 'الأحياء': 85.50 },
+            'كلية إدارة الأعمال': {
+                'إدارة الأعمال - تسويق': 92.45, 'إدارة الأعمال - إدارة': 90.50,
+                'التمويل والاقتصاد': 88.50, 'المحاسبة': 89.50, 'نظم المعلومات الإدارية': 87.50
+            },
+            'كلية الحقوق': { 'القانون (الحقوق)': 90.00 },
+            'كلية الآداب والعلوم الإنسانية': {
+                'اللغة العربية': 81.50, 'اللغة الإنجليزية': 84.00,
+                'الدراسات الإسلامية': 80.00, 'التفسير وعلوم القرآن': 90.50,
+                'التاريخ': 88.35, 'الجغرافيا': 80.50, 'الإعلام والصحافة': 86.50
+            },
+        },
+        // الجامعة الإسلامية
+        islamic: {
+            'كلية الشريعة': { 'الشريعة': 85.00 },
+            'كلية العقيدة والدعوة': { 'العقيدة والدعوة': 83.00 },
+            'كلية القرآن الكريم والدراسات الإسلامية': { 'القرآن الكريم والدراسات الإسلامية': 84.00 },
+            'كلية الحديث الشريف والدراسات الإسلامية': { 'الحديث الشريف والدراسات الإسلامية': 83.50 },
+            'كلية اللغة العربية والدراسات الإنسانية': { 'اللغة العربية': 82.00 },
+            'كلية الأنظمة والاقتصاد': { 'الأنظمة': 84.50, 'الاقتصاد': 83.00 },
+            'كلية الهندسة': { 'الهندسة الكهربائية': 82.00, 'الهندسة الميكانيكية': 81.50, 'الهندسة المدنية': 81.00, 'الهندسة الصناعية': 82.00, 'الهندسة الكيميائية': 82.50 },
+            'كلية الحاسب الآلي ونظم المعلومات': { 'علوم الحاسب الآلي': 84.00, 'تقنية المعلومات': 83.00, 'نظم المعلومات': 82.50 },
+            'كلية العلوم': { 'الفيزياء': 78.00, 'الكيمياء': 77.50, 'الرياضيات': 78.50, 'الأحياء': 79.00 },
+        },
+        // جامعة الإمام عبدالرحمن بن فيصل
+        iau: {
+            'المسار الصحي': { 'الطب، طب الأسنان، الصيدلة، العلوم الطبية التطبيقية': 93.76 },
+            'كلية الصحة العامة': { 'الصحة العامة': 83.81 },
+            'كلية التمريض': { 'التمريض': 88.02 },
+            'كلية العمارة والتخطيط': { 'العمارة والتخطيط': 83.34 },
+            'كلية العلوم': { 'العلوم': 86.78 },
+            'كلية علوم الحاسب وتقنية المعلومات': { 'علوم الحاسب وتقنية المعلومات': 90.24 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال': 86.74 },
+            'كلية الآداب': { 'الآداب': 79.76 },
+            'كلية الشريعة والقانون': { 'الشريعة': 83.49 },
+        },
+        // جامعة الملك فيصل
+        kfu: {
+            'كلية الطب': { 'طب بشري': 94.90 },
+            'كلية طب الأسنان': { 'طب أسنان': 93.35 },
+            'كلية الصيدلة': { 'صيدلة إكلينيكية': 93.63 },
+            'كلية التمريض': { 'تمريض': 90.89 },
+            'كلية العلوم الطبية التطبيقية': { 'تغذية إكلينيكية': 90.25, 'صحة عامة': 89.42, 'معلوماتية صحية': 90.28 },
+            'كلية الهندسة': { 'الهندسة': 91.87 },
+            'كلية علوم الحاسب': { 'علوم حاسب': 89.80 },
+            'كلية العلوم': { 'فيزياء': 80.75, 'كيمياء': 84.00, 'أحياء': 84.63, 'رياضيات': 83.53 },
+            'كلية إدارة الأعمال': { 'إدارة أعمال': 84.40 },
+            'كلية الحقوق': { 'حقوق': 88.75 },
+            'كلية الآداب': { 'لغة إنجليزية': 86.50, 'لغة عربية': 79.25, 'دراسات إسلامية': 76.80, 'إعلام': 79.45, 'إرشاد سياحي': 85.64, 'علم اجتماع': 87.08, 'جغرافيا ونظم معلومات': 86.96 },
+            'كلية الزراعة والطب البيطري': { 'علوم زراعية': 83.83, 'طب بيطري': 88.28 },
+        },
+        // جامعة الملك خالد
+        kku: {
+            'كلية الطب': { 'طب وجراحة': 95.29 },
+            'كلية طب الأسنان': { 'طب وجراحة الفم والأسنان': 93.68 },
+            'كلية الصيدلة': { 'دكتور صيدلي': 91.52 },
+            'كلية التمريض': { 'علوم التمريض': 87.70 },
+            'كلية العلوم الطبية التطبيقية': {
+                'الخدمات الطبية الطارئة': 89.78, 'تقنية التخدير': 89.65,
+                'الأشعة التشخيصية': 87.95, 'العلاج الطبيعي': 87.59,
+                'علوم المختبرات الطبية': 86.89, 'الصحة العامة': 85.92, 'تقنية الأسنان': 86.96
+            },
+            'كلية الهندسة': {
+                'الهندسة الكهربائية': 86.40, 'الهندسة الميكانيكية': 85.73,
+                'الهندسة المدنية': 84.31, 'الهندسة الصناعية': 84.68,
+                'الهندسة الكيميائية': 84.09, 'العمارة': 82.96
+            },
+            'كلية علوم الحاسب': { 'علوم الحاسب': 84.90, 'نظم المعلومات': 85.46 },
+            'كلية العلوم': { 'الأحياء': 83.56, 'الكيمياء': 81.66, 'الرياضيات': 80.83, 'الفيزياء': 80.79 },
+            'كلية الشريعة وأصول الدين': { 'الشريعة': 85.27, 'أصول الدين': 81.38, 'القانون': 90.11 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال': 86.93, 'المحاسبة': 85.35, 'التسويق والتجارة الإلكترونية': 82.95, 'التمويل': 78.29 },
+            'كلية العلوم الإنسانية': { 'الإعلام والاتصال': 84.54, 'اللغة العربية': 79.49, 'اللغة الإنجليزية': 73.69, 'التاريخ': 79.70, 'الجغرافيا': 79.17, 'علم النفس': 86.70, 'الدراسات الإسلامية': 80.15 },
+        },
+        // جامعة تبوك
+        tabuk: {
+            'كلية الطب': { 'الطب والجراحة': 94.90 },
+            'كلية الصيدلة': { 'الصيدلة': 91.13 },
+            'كلية التمريض': { 'التمريض': 87.11 },
+            'كلية العلوم الطبية التطبيقية': { 'العلاج الطبيعي': 86.68, 'تقنية المختبرات الطبية': 85.02, 'علوم التأهيل الصحي': 85.00 },
+            'كلية الهندسة': { 'الهندسة (عامة)': 81.50, 'هندسة الحاسب الآلي': 87.74, 'التصميم الداخلي': 80.00 },
+            'كلية علوم الحاسب': { 'علوم الحاسب الآلي': 73.49, 'تقنية المعلومات': 73.69, 'نظم المعلومات الإدارية': 72.74 },
+            'كلية العلوم': { 'الأحياء': 68.02, 'الكيمياء': 64.20, 'الكيمياء الحيوية': 67.27, 'الفيزياء': 64.06, 'الرياضيات': 65.27, 'الإحصاء': 66.28 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال': 81.12, 'المحاسبة': 70.39, 'التمويل والاستثمار': 70.45, 'التسويق': 76.34, 'إدارة الموارد البشرية': 69.26, 'الإدارة المالية': 68.36 },
+            'كلية الشريعة والقانون': { 'الشريعة والقانون': 77.92, 'الدراسات الإسلامية': 73.96 },
+            'كلية اللغات': { 'اللغة الإنجليزية والترجمة': 87.43, 'اللغة العربية': 72.64 },
+        },
+        // جامعة حائل
+        hail: {
+            'كلية الطب': { 'الطب والجراحة': 92.50 },
+            'كلية طب الأسنان': { 'طب وجراحة الفم والأسنان': 90.50 },
+            'كلية الصيدلة': { 'دكتور صيدلي': 87.50 },
+            'كلية العلوم الطبية التطبيقية': { 'مختبرات سريرية': 82.50, 'علاج طبيعي': 80.50, 'أشعة تشخيصية': 80.50, 'تغذية إكلينيكية': 77.50 },
+            'كلية الصحة العامة والمعلوماتية': { 'صحة عامة': 77.50, 'معلوماتية صحية': 77.50 },
+            'كلية التمريض': { 'تمريض عام': 77.50 },
+            'كلية الهندسة': { 'هندسة مدنية': 78.50, 'هندسة كهربائية': 78.50, 'هندسة ميكانيكية': 78.50, 'هندسة صناعية': 78.50, 'هندسة كيميائية': 78.50, 'هندسة معمارية': 78.50 },
+            'كلية علوم وهندسة الحاسب': { 'علوم الحاسب الآلي': 81.50, 'هندسة البرمجيات': 81.50, 'نظم المعلومات الإدارية': 81.50, 'أمن المعلومات': 81.50 },
+            'كلية العلوم': { 'رياضيات': 74.00, 'فيزياء': 74.00, 'كيمياء': 74.00, 'أحياء': 74.00 },
+            'كلية إدارة الأعمال': { 'إدارة أعمال': 75.00, 'مالية': 75.00, 'تسويق': 75.00 },
+        },
+        // جامعة الحدود الشمالية
+        nbu: {
+            'كلية الطب': { 'الطب والجراحة': 93.96 },
+            'كلية التمريض': { 'التمريض': 91.45 },
+            'كلية الهندسة': { 'الهندسة (عام)': 83.96 },
+            'كلية العلوم الطبية التطبيقية': { 'العلوم الطبية التطبيقية': 87.60 },
+            'كلية الصيدلة': { 'الصيدلة': 85.00 },
+            'كلية العلوم': { 'العلوم (عام)': 75.00 },
+            'كلية الحاسبات وتقنية المعلومات': { 'علوم الحاسبات': 75.00, 'تقنية المعلومات': 75.00, 'نظم المعلومات': 75.00 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال': 77.50, 'المحاسبة': 77.50, 'التسويق': 77.50, 'التمويل والتأمين': 77.50, 'الموارد البشرية': 77.50, 'القانون': 77.50 },
+        },
+        // جامعة جازان
+        jazan: {
+            'كلية الطب': { 'الطب البشري': 97.50 },
+            'كلية طب الأسنان': { 'طب الأسنان': 94.00 },
+            'كلية الصيدلة': { 'الصيدلة': 94.00 },
+            'كلية العلوم الطبية التطبيقية': { 'العلاج الطبيعي': 90.00, 'التمريض': 87.50, 'تقنية المختبرات الطبية': 84.50, 'الأشعة التشخيصية': 82.50, 'العلاج التنفسي': 82.50, 'الصحة العامة': 80.00, 'الوبائيات': 77.50 },
+            'كلية الهندسة': { 'الهندسة المدنية': 82.50, 'الهندسة الكهربائية': 82.50, 'الهندسة الميكانيكية': 82.50, 'الهندسة الكيميائية': 82.00, 'الهندسة الصناعية': 80.50, 'العمارة': 80.50 },
+            'كلية الحاسب': { 'علوم الحاسب': 80.50, 'نظم المعلومات': 78.00, 'الأمن السيبراني': 80.00 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال': 78.50, 'المحاسبة': 78.50, 'التسويق': 75.50, 'التمويل والاستثمار': 76.50, 'نظم المعلومات الإدارية': 75.00 },
+            'كلية الشريعة والقانون': { 'الشريعة والقانون': 77.50 },
+        },
+        // جامعة نجران
+        nu: {
+            'كلية الطب': { 'الطب والجراحة': 92.00 },
+            'كلية طب الأسنان': { 'طب الأسنان': 90.00 },
+            'كلية الصيدلة': { 'الصيدلة': 88.00 },
+            'كلية العلوم الطبية التطبيقية': { 'العلاج الطبيعي': 85.00, 'العلوم الإشعاعية': 84.00 },
+            'كلية التمريض': { 'التمريض': 84.00 },
+            'كلية علوم الحاسب ونظم المعلومات': { 'علوم الحاسب': 82.00, 'نظم المعلومات': 81.00 },
+            'كلية العلوم والآداب (علمي)': { 'الكيمياء': 75.00, 'الفيزياء': 75.00, 'الرياضيات': 75.00, 'الأحياء': 75.00 },
+            'كلية الشريعة وأصول الدين': { 'الشريعة': 80.00, 'أصول الدين': 78.00 },
+            'كلية اللغات والترجمة': { 'اللغة الإنجليزية': 79.00, 'الترجمة': 78.00 },
+            'كلية التربية': { 'الطفولة المبكرة': 77.00, 'علم النفس': 79.00 },
+            'كلية العلوم الإدارية': { 'إدارة الأعمال': 80.00, 'المحاسبة': 79.00, 'التسويق والتجارة الإلكترونية': 78.00, 'الأنظمة': 81.00 },
+        },
+        // جامعة الباحة
+        bu: {
+            'كلية الطب': { 'الطب': 85.00 },
+            'كلية طب الأسنان': { 'طب الأسنان': 85.00 },
+            'كلية الصيدلة': { 'الصيدلة': 80.00 },
+            'كلية العلوم التطبيقية': { 'بصريات، تمريض، صحة عامة': 80.00 },
+            'كلية الهندسة': { 'الهندسة': 75.00 },
+            'كلية العلوم': { 'فيزياء، كيمياء، أحياء، رياضيات': 65.00 },
+            'كلية الحاسبات والمعلومات': { 'الحاسبات والمعلومات': 70.00 },
+            'كلية الآداب والعلوم الإنسانية': { 'الآداب والعلوم الإنسانية': 70.00 },
+            'كلية إدارة الأعمال': { 'إدارة الأعمال': 75.00 },
+            'كلية التربية': { 'التربية': 70.00 },
+            'كلية الشريعة والقانون': { 'الشريعة والقانون': 80.00 },
+        },
+        // جامعة الجوف
+        uoj: {
+            'كلية الطب': { 'الطب والجراحة': 91.00 },
+            'كلية الصيدلة': { 'دكتور صيدلة': 87.00 },
+            'كلية التمريض': { 'التمريض': 84.00 },
+            'كلية العلوم الطبية التطبيقية': { 'العلاج الطبيعي والتأهيل الصحي': 83.00, 'المختبرات الإكلينيكية': 82.00 },
+            'كلية الهندسة': { 'الهندسة الكهربائية': 81.00, 'الهندسة المدنية': 80.00, 'الهندسة الميكانيكية': 80.50 },
+            'كلية علوم الحاسب والمعلومات': { 'علوم الحاسب': 82.00, 'نظم المعلومات': 81.00, 'هندسة البرمجيات': 82.50, 'هندسة الحاسب الآلي والشبكات': 82.00 },
+            'كلية العلوم': { 'الفيزياء': 75.00, 'الكيمياء': 75.00, 'الأحياء': 76.00, 'الرياضيات': 75.50 },
+            'كلية الشريعة والقانون': { 'الشريعة': 79.00, 'القانون': 80.00, 'الدراسات الإسلامية': 77.00 },
+            'كلية الأعمال': { 'المحاسبة': 78.00, 'إدارة الأعمال': 79.00, 'التمويل والاستثمار': 78.50 },
+        },
+        // جامعة القصيم
+        qassim: {
+            'كلية الطب': { 'الطب والجراحة': 93.50, 'طب وجراحة الفم والأسنان': 92.00 },
+            'كلية الصيدلة': { 'دكتور صيدلة': 90.50, 'الصيدلة': 88.00 },
+            'كلية التمريض': { 'التمريض': 82.00 },
+            'كلية العلوم الطبية التطبيقية': {
+                'العلاج الطبيعي': 85.50, 'المختبرات الطبية': 83.00,
+                'البصريات': 84.00, 'تقنية الأشعة': 81.50, 'التغذية الإكلينيكية': 80.00
+            },
+            'كلية الهندسة': { 'الهندسة المدنية': 78.50, 'الهندسة الميكانيكية': 78.00, 'الهندسة الكهربائية': 79.00 },
+            'كلية العمارة والتصميم': { 'العمارة': 76.50, 'التصميم الداخلي': 75.00 },
+            'كلية الحاسب': {
+                'علوم الحاسب': 82.50, 'هندسة الحاسب': 81.00, 'تقنية المعلومات': 80.00,
+                'نظم المعلومات': 79.50, 'تقنية البرمجة وتطوير الويب': 76.00
+            },
+            'كلية إدارة الأعمال': {
+                'إدارة الأعمال': 77.00, 'المحاسبة': 76.00, 'التمويل': 75.50,
+                'الاقتصاد': 74.00, 'نظم المعلومات الإدارية': 76.50,
+                'إدارة الموارد البشرية': 74.00, 'التسويق والمبيعات': 73.50
+            },
+            'كلية العلوم': { 'الرياضيات': 72.00, 'الفيزياء': 71.50, 'الكيمياء': 71.00, 'الأحياء': 70.50 },
+            'كلية الزراعة والطب البيطري': {
+                'الطب البيطري': 80.50, 'علوم الأغذية وتغذية الإنسان': 72.50,
+                'الإنتاج النباتي': 70.00, 'الإنتاج الحيواني': 70.50
+            },
+            'كلية الشريعة والدراسات الإسلامية': {
+                'الشريعة': 78.00, 'الأنظمة (القانون)': 79.50, 'أصول الدين': 75.00,
+                'القراءات': 73.00, 'الدراسات الإسلامية': 74.00
+            },
+            'كلية اللغة العربية والعلوم الاجتماعية': {
+                'اللغة العربية وآدابها': 72.50, 'اللغة الإنجليزية والترجمة': 73.50,
+                'التاريخ': 68.00, 'الجغرافيا': 67.50, 'علم الاجتماع': 69.00,
+                'الخدمة الاجتماعية': 68.50, 'علم النفس': 70.00
+            },
+            'كلية التربية': { 'التربية الخاصة': 69.50, 'الطفولة المبكرة': 68.00, 'التربية البدنية': 67.00 },
+        },
+    };
+
+    // دمج كل الجامعات في كائن واحد
+    const allUniversities = {};
+    Object.values(universitiesByRegion).forEach(arr => arr.forEach(u => allUniversities[u.id] = u));
+
+    // ==================== دوال مساعدة ====================
+    function showToast(text, type = 'error') {
+        const old = document.querySelector('.toast');
+        if (old) old.remove();
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.textContent = text;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    function navigateTo(pageName) {
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById('page-' + pageName);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('.side-menu .menu-item').forEach(m => m.classList.remove('active'));
+        const menuItem = document.querySelector(`.side-menu .menu-item[data-page="${pageName}"]`);
+        if (menuItem) menuItem.classList.add('active');
+        closeMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== القائمة الجانبية ====================
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sideMenu = document.getElementById('sideMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    function openMenu() {
+        sideMenu.classList.add('open');
+        menuOverlay.classList.add('show');
+        hamburgerBtn.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+        sideMenu.classList.remove('open');
+        menuOverlay.classList.remove('show');
+        hamburgerBtn.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    hamburgerBtn.addEventListener('click', () => {
+        sideMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    menuOverlay.addEventListener('click', closeMenu);
+    document.querySelectorAll('.side-menu .menu-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const page = item.getAttribute('data-page');
+            if (page) navigateTo(page);
+        });
+    });
+
+    // ==================== إظهار/إخفاء معلومات المطور ====================
+    const footerCredit = document.getElementById('footerCredit');
+    const devInfo = document.getElementById('devInfo');
+    footerCredit.addEventListener('click', (e) => {
+        e.stopPropagation();
+        devInfo.classList.toggle('hidden');
+        if (!devInfo.classList.contains('hidden')) {
+            devInfo.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+
+    // ==================== الإعدادات ====================
+    const body = document.body;
+    let currentTheme = localStorage.getItem('nesbatiTheme') || 'green';
+    let isDark = localStorage.getItem('nesbatiDark') === 'true';
+
+    function applyTheme(theme) {
+        body.classList.remove('green-theme', 'pink-theme', 'blue-theme', 'purple-theme');
+        body.classList.add(theme + '-theme');
+        currentTheme = theme;
+        localStorage.setItem('nesbatiTheme', theme);
+        document.querySelectorAll('.color-option').forEach(c => c.classList.remove('selected'));
+        const selected = document.querySelector(`.color-option[data-theme="${theme}"]`);
+        if (selected) selected.classList.add('selected');
+    }
+
+    function applyDarkMode() {
+        if (isDark) {
+            body.classList.add('dark-theme');
+            document.getElementById('modeStatus').textContent = 'ليلي (أسود كامل)';
+            document.getElementById('darkModeToggle').textContent = '☀️ الوضع النهاري';
+        } else {
+            body.classList.remove('dark-theme');
+            document.getElementById('modeStatus').textContent = 'نهاري (أبيض لؤلؤي)';
+            document.getElementById('darkModeToggle').textContent = '🌙 الوضع الليلي';
+        }
+        localStorage.setItem('nesbatiDark', isDark);
+    }
+
+    applyTheme(currentTheme);
+    applyDarkMode();
+
+    document.querySelectorAll('.color-option').forEach(opt => {
+        opt.addEventListener('click', () => applyTheme(opt.getAttribute('data-theme')));
+    });
+    document.getElementById('darkModeToggle').addEventListener('click', () => {
+        isDark = !isDark;
+        applyDarkMode();
+    });
+
+    // ==================== الحاسبة الرئيسية ====================
+    const highSchoolInput = document.getElementById('highSchool');
+    const quduratInput = document.getElementById('qudurat');
+    const tahsiliInput = document.getElementById('tahsili');
+    const uniSelect = document.getElementById('universitySelect');
+    const resultAreaMain = document.getElementById('resultAreaMain');
+    const resultPercentage = document.getElementById('resultPercentage');
+    const breakdownText = document.getElementById('breakdownText');
+    const collegeHint = document.getElementById('collegeHint');
+
+    // ملء قائمة الجامعات
+    Object.entries(allUniversities).forEach(([id, uni]) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = uni.name;
+        uniSelect.appendChild(opt);
+    });
+
+    function calculateWeighted(weights, scores) {
+        return (scores.high * weights.high + scores.qudurat * weights.qudurat + scores.tahsili * weights.tahsili) / 100;
+    }
+
+    function getWeightsFromInputs() {
+        const uniId = uniSelect.value;
+        if (uniId && allUniversities[uniId]) {
+            return allUniversities[uniId].weights;
+        }
+        return { high: 30, qudurat: 30, tahsili: 40 };
+    }
+
+    function performCalculation() {
+        const hsVal = parseFloat(highSchoolInput.value);
+        const qdVal = parseFloat(quduratInput.value);
+        const thVal = parseFloat(tahsiliInput.value);
+        if (isNaN(hsVal) || isNaN(qdVal) || isNaN(thVal)) {
+            resultAreaMain.classList.add('hidden');
+            return;
+        }
+        if (hsVal < 0 || hsVal > 100 || qdVal < 0 || qdVal > 100 || thVal < 0 || thVal > 100) {
+            showToast('الدرجات يجب أن تكون بين 0 و 100', 'error');
+            return;
+        }
+        const weights = getWeightsFromInputs();
+        const scores = { high: hsVal, qudurat: qdVal, tahsili: thVal };
+        const weighted = calculateWeighted(weights, scores);
+        const fixed = weighted.toFixed(2);
+
+        resultAreaMain.classList.remove('hidden');
+        resultPercentage.textContent = fixed + '%';
+        const hc = (scores.high * weights.high / 100).toFixed(2);
+        const qc = (scores.qudurat * weights.qudurat / 100).toFixed(2);
+        const tc = (scores.tahsili * weights.tahsili / 100).toFixed(2);
+        breakdownText.innerHTML = `
+            <span>📘 ثانوي: ${hc}%</span>
+            <span>📝 قدرات: ${qc}%</span>
+            <span>📚 تحصيلي: ${tc}%</span>
+        `;
+
+        const uniId = uniSelect.value;
+        const uniColleges = collegesData[uniId];
+        if (uniColleges) {
+            let hintHtml = '<strong>📌 الكليات والتخصصات (بناءً على نسبتك):</strong><br><br>';
+            let foundAny = false;
+            for (const [college, majors] of Object.entries(uniColleges)) {
+                const availableMajors = Object.entries(majors).filter(([, minW]) => weighted >= minW);
+                if (availableMajors.length > 0) {
+                    foundAny = true;
+                    hintHtml += `<strong>✅ ${college}:</strong> `;
+                    hintHtml += availableMajors.map(([m, w]) => `${m} (${w}%)`).join(' | ');
+                    hintHtml += '<br>';
+                }
+            }
+            if (!foundAny) hintHtml += '<br>❌ لا توجد تخصصات متاحة بنسبتك الحالية في هذه الجامعة.';
+            collegeHint.innerHTML = hintHtml;
+        } else {
+            collegeHint.innerHTML = '<em>اختر جامعة لعرض التخصصات المتاحة.</em>';
+        }
+    }
+
+    [highSchoolInput, quduratInput, tahsiliInput, uniSelect].forEach(el => {
+        el.addEventListener('input', () => {
+            clearTimeout(el._timer);
+            el._timer = setTimeout(performCalculation, 300);
+        });
+    });
+    document.getElementById('calculateBtn').addEventListener('click', performCalculation);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        highSchoolInput.value = '';
+        quduratInput.value = '';
+        tahsiliInput.value = '';
+        uniSelect.value = '';
+        resultAreaMain.classList.add('hidden');
+        collegeHint.innerHTML = '';
+        showToast('تم إعادة التعيين', 'success');
+    });
+
+    // ==================== صفحة الجامعات والتصفح ====================
+    const regionSelect = document.getElementById('regionSelect');
+    const uniListContainer = document.getElementById('uniListContainer');
+    const collegeContainer = document.getElementById('collegeContainer');
+    const majorContainer = document.getElementById('majorContainer');
+    const userWeightedScore = document.getElementById('userWeightedScore');
+    const userScoreInput = document.getElementById('userScoreInput');
+    let selectedUniId = null;
+    let selectedCollege = null;
+
+    function renderUniversities(region) {
+        uniListContainer.innerHTML = '';
+        collegeContainer.innerHTML = '';
+        majorContainer.innerHTML = '';
+        selectedUniId = null;
+        selectedCollege = null;
+        userScoreInput.classList.add('hidden');
+
+        let universities = [];
+        if (region === 'all') {
+            Object.values(universitiesByRegion).forEach(arr => universities.push(...arr));
+        } else {
+            universities = universitiesByRegion[region] || [];
+        }
+
+        if (universities.length === 0) {
+            uniListContainer.innerHTML = '<p style="text-align:center;color:var(--subtext);">لا توجد جامعات في هذه المنطقة حالياً.</p>';
+            return;
+        }
+
+        universities.forEach(uni => {
+            const div = document.createElement('div');
+            div.className = 'uni-item';
+            div.innerHTML = `${uni.name} <span class="arrow">←</span>`;
+            div.addEventListener('click', () => {
+                selectedUniId = uni.id;
+                selectedCollege = null;
+                majorContainer.innerHTML = '';
+                renderColleges(uni.id);
+                userScoreInput.classList.remove('hidden');
+                document.querySelectorAll('.uni-item').forEach(el => {
+                    el.style.borderColor = 'var(--border)';
+                    el.style.background = '';
+                });
+                div.style.borderColor = 'var(--accent)';
+                div.style.background = 'var(--accent-light)';
+            });
+            uniListContainer.appendChild(div);
+        });
+    }
+
+    function renderColleges(uniId) {
+        const colleges = collegesData[uniId];
+        collegeContainer.innerHTML = '<h4 style="margin-bottom:0.5rem;">اختر الكلية:</h4><div class="college-list"></div>';
+        const listDiv = collegeContainer.querySelector('.college-list');
+        if (!colleges) {
+            listDiv.innerHTML = '<span style="color:var(--subtext);">لا توجد بيانات كليات لهذه الجامعة بعد.</span>';
+            return;
+        }
+        Object.keys(colleges).forEach(colName => {
+            const badge = document.createElement('span');
+            badge.className = 'college-badge';
+            badge.textContent = colName;
+            badge.addEventListener('click', () => {
+                selectedCollege = colName;
+                renderMajors(uniId, colName);
+                document.querySelectorAll('.college-badge').forEach(b => b.classList.remove('selected'));
+                badge.classList.add('selected');
+            });
+            listDiv.appendChild(badge);
+        });
+    }
+
+    function renderMajors(uniId, collegeName) {
+        const colleges = collegesData[uniId];
+        const majors = colleges ? colleges[collegeName] : null;
+        majorContainer.innerHTML = `<h4 style="margin-bottom:0.5rem;">تخصصات ${collegeName}:</h4>`;
+        if (!majors) {
+            majorContainer.innerHTML += '<span style="color:var(--subtext);">لا توجد بيانات.</span>';
+            return;
+        }
+        const userScore = parseFloat(userWeightedScore.value) || null;
+        const listDiv = document.createElement('div');
+        Object.entries(majors).forEach(([major, minWeight]) => {
+            const item = document.createElement('div');
+            item.className = 'major-item';
+            const statusClass = (userScore !== null && userScore >= minWeight) ? 'accepted' : 'rejected';
+            const statusText = (userScore !== null && userScore >= minWeight) ? '✅ مقبول' : '❌ غير متاح';
+            item.innerHTML = `<span>${major}</span> <span style="color:var(--subtext);">الحد: ${minWeight}%</span> <span class="major-status ${statusClass}">${userScore !== null ? statusText : ''}</span>`;
+            listDiv.appendChild(item);
+        });
+        majorContainer.appendChild(listDiv);
+    }
+
+    regionSelect.addEventListener('change', (e) => renderUniversities(e.target.value));
+    userWeightedScore.addEventListener('input', () => {
+        if (selectedUniId && selectedCollege) {
+            renderMajors(selectedUniId, selectedCollege);
+        }
+    });
+    renderUniversities('all');
+
+    // ==================== اختبار الميول (50 سؤال) ====================
+    const questions = [
+        { id: 1, text: "أستمتع بالعمل في الهواء الطلق أو باستخدام الأدوات اليدوية.", meaning: "ميول <strong>واقعية (Realistic)</strong>. تخصصات: الهندسة، الزراعة، علوم البيئة.", category: 'R' },
+        { id: 2, text: "أفضل إصلاح الأجهزة أو تفكيكها لمعرفة كيفية عملها.", meaning: "ميول <strong>واقعية (Realistic)</strong>. تخصصات: الهندسة الميكانيكية/الكهربائية.", category: 'R' },
+        { id: 3, text: "أشعر بالراحة عند العمل مع الآلات أو المعدات الثقيلة.", meaning: "ميول <strong>واقعية (Realistic)</strong>. تخصصات: الهندسة الصناعية، التعدين.", category: 'R' },
+        { id: 4, text: "أحب قضاء الوقت في ورشة عمل أو مختبر عملي.", meaning: "ميول <strong>واقعية (Realistic)</strong>. تخصصات: الكيمياء الصناعية، فيزياء تطبيقية.", category: 'R' },
+        { id: 5, text: "أجد متعة في الزراعة أو رعاية الحدائق والنباتات.", meaning: "ميول <strong>واقعية (Realistic)</strong>. تخصصات: العلوم الزراعية، هندسة المناظر الطبيعية.", category: 'R' },
+        { id: 6, text: "أفضل الأنشطة التي تتطلب مجهوداً بدنياً على العمل المكتبي.", meaning: "ميول <strong>واقعية (Realistic)</strong>. تخصصات: التربية البدنية، علوم الرياضة.", category: 'R' },
+        { id: 7, text: "لدي قدرة على تخيل التصاميم ثلاثية الأبعاد.", meaning: "مزيج <strong>واقعي-فني (RA)</strong>. تخصصات: الهندسة المعمارية، التصميم الصناعي.", category: 'R' },
+        { id: 8, text: "أستمتع بتجميع الأثاث أو تركيب الأجهزة بنفسي.", meaning: "ميول <strong>واقعية (Realistic)</strong>. تخصصات: تقنية التصنيع، إدارة الصيانة.", category: 'R' },
+        { id: 9, text: "أحب البحث عن إجابات للظواهر العلمية الغامضة.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: الفيزياء، الكيمياء، علم الفلك.", category: 'I' },
+        { id: 10, text: "أستمتع بدراسة جسم الإنسان أو الأمراض وعلاجاتها.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: الطب، الصيدلة، علوم المختبرات.", category: 'I' },
+        { id: 11, text: "أفضّل العمل في مختبر علمي لإجراء التجارب.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: الكيمياء الحيوية، الأحياء الدقيقة.", category: 'I' },
+        { id: 12, text: "أجد متعة في حل مسائل الرياضيات المعقدة.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: الرياضيات، الإحصاء، علوم الحاسوب.", category: 'I' },
+        { id: 13, text: "أتابع التطورات العلمية والتقنية بشغف.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: الذكاء الاصطناعي، علم البيانات.", category: 'I' },
+        { id: 14, text: "أقرأ الكتب العلمية أو أشاهد الوثائقيات عن الطبيعة والفضاء.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: علوم الأرض، الفيزياء الفلكية.", category: 'I' },
+        { id: 15, text: "أميل إلى التفكير المنطقي وتحليل المعلومات بدقة.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: علوم الحاسوب، الاقتصاد.", category: 'I' },
+        { id: 16, text: "أحب دراسة سلوك الحيوانات أو النباتات.", meaning: "ميول <strong>تحقيقية (Investigative)</strong>. تخصصات: علم الحيوان، البيولوجيا.", category: 'I' },
+        { id: 17, text: "أعبر عن نفسي بشكل أفضل من خلال الرسم أو النحت أو التصميم.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: الفنون الجميلة، التصميم الجرافيكي.", category: 'A' },
+        { id: 18, text: "أستمتع بالتقاط الصور الفوتوغرافية أو تحرير الفيديو.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: الإعلام الرقمي، التصوير السينمائي.", category: 'A' },
+        { id: 19, text: "لدي شغف بالموسيقى أو تعلم العزف على آلة ما.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: التربية الموسيقية، هندسة الصوت.", category: 'A' },
+        { id: 20, text: "أحب كتابة القصص أو الشعر أو المحتوى الإبداعي.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: الأدب، الكتابة الإبداعية، الصحافة.", category: 'A' },
+        { id: 21, text: "أفضّل الأعمال التي تتيح لي إطلاق العنان لخيالي.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: التصميم الداخلي، الإعلان.", category: 'A' },
+        { id: 22, text: "أهتم بتنسيق الألوان والديكورات والأزياء.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: تصميم الأزياء، التصميم الداخلي.", category: 'A' },
+        { id: 23, text: "أميل إلى الأعمال اليدوية الإبداعية مثل الحرف أو الصناعات التقليدية.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: الفنون التطبيقية، التصميم الحرفي.", category: 'A' },
+        { id: 24, text: "أشعر بالانجذاب نحو المتاحف والمعارض الفنية.", meaning: "ميول <strong>فنية (Artistic)</strong>. تخصصات: تاريخ الفن، إدارة المتاحف.", category: 'A' },
+        { id: 25, text: "أشعر بالسعادة عندما أساعد الآخرين في حل مشكلاتهم.", meaning: "ميول <strong>اجتماعية (Social)</strong>. تخصصات: الخدمة الاجتماعية، علم النفس.", category: 'S' },
+        { id: 26, text: "أستمتع بالتدريس أو شرح المعلومات للآخرين.", meaning: "ميول <strong>اجتماعية (Social)</strong>. تخصصات: التربية، التعليم الخاص.", category: 'S' },
+        { id: 27, text: "أحب العمل ضمن فريق لتحقيق هدف مشترك.", meaning: "ميول <strong>اجتماعية (Social)</strong>. تخصصات: إدارة الموارد البشرية، العلاقات العامة.", category: 'S' },
+        { id: 28, text: "أشعر بالراحة عند رعاية الأطفال أو كبار السن.", meaning: "ميول <strong>اجتماعية (Social)</strong>. تخصصات: طب الأطفال، التمريض، العلاج الوظيفي.", category: 'S' },
+        { id: 29, text: "أميل إلى الاستماع لمشاكل الآخرين وتقديم النصح.", meaning: "ميول <strong>اجتماعية (Social)</strong>. تخصصات: الإرشاد النفسي، علم الاجتماع.", category: 'S' },
+        { id: 30, text: "أفضل المهن التي تساهم في تحسين المجتمع.", meaning: "ميول <strong>اجتماعية (Social)</strong>. تخصصات: الصحة العامة، العمل الخيري.", category: 'S' },
+        { id: 31, text: "لدي مهارة في التواصل مع الآخرين وإقناعهم.", meaning: "مزيج <strong>اجتماعي-ريادي (SE)</strong>. تخصصات: التسويق، المبيعات.", category: 'S' },
+        { id: 32, text: "أشارك في الأنشطة التطوعية أو الخيرية بانتظام.", meaning: "ميول <strong>اجتماعية (Social)</strong>. تخصصات: التنمية الاجتماعية.", category: 'S' },
+        { id: 33, text: "أحب أن أكون قائداً للفريق وأدير المهام.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: إدارة الأعمال، القيادة التنظيمية.", category: 'E' },
+        { id: 34, text: "لدي طموح لبدء مشروعي التجاري الخاص.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: ريادة الأعمال، التجارة الإلكترونية.", category: 'E' },
+        { id: 35, text: "أستمتع بالتفاوض والإقناع في المواقف المختلفة.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: القانون، العلوم السياسية.", category: 'E' },
+        { id: 36, text: "أفضل الوظائف التي توفر فرصاً للتقدم والترقية.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: الإدارة الاستراتيجية، المالية.", category: 'E' },
+        { id: 37, text: "أشعر بالحماس عند تحقيق أرباح أو إغلاق صفقات ناجحة.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: التسويق، المبيعات الاحترافية.", category: 'E' },
+        { id: 38, text: "أميل إلى المخاطرة المدروسة لتحقيق أهدافي.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: إدارة المخاطر، الاستثمار.", category: 'E' },
+        { id: 39, text: "أحب تحليل السوق والمنافسة واتخاذ القرارات التجارية.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: إدارة الأعمال، التحليل المالي.", category: 'E' },
+        { id: 40, text: "أتابع أخبار الاقتصاد والأعمال والتجارة العالمية.", meaning: "ميول <strong>ريادية (Enterprising)</strong>. تخصصات: الاقتصاد، العلوم المالية.", category: 'E' },
+        { id: 41, text: "أستمتع بتنظيم الملفات والوثائق والبيانات بدقة.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: المحاسبة، إدارة المكاتب.", category: 'C' },
+        { id: 42, text: "أفضل العمل وفق جداول زمنية وإجراءات واضحة.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: إدارة العمليات، السكرتارية.", category: 'C' },
+        { id: 43, text: "لدي صبر ومثابرة في إنهاء المهام الروتينية.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: المحاسبة، التدقيق المالي.", category: 'C' },
+        { id: 44, text: "أهتم بالتفاصيل الصغيرة التي قد يغفل عنها الآخرون.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: مراقبة الجودة، التحرير اللغوي.", category: 'C' },
+        { id: 45, text: "أشعر بالارتياح عند العمل مع الأرقام والحسابات.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: الرياضيات المالية، علوم الحاسب.", category: 'C' },
+        { id: 46, text: "أفضل بيئة عمل مستقرة وآمنة مع قواعد واضحة.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: الإدارة العامة، أمن المعلومات.", category: 'C' },
+        { id: 47, text: "أجيد استخدام برامج الحاسوب المكتبية بكفاءة.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: تقنية المعلومات الإدارية.", category: 'C' },
+        { id: 48, text: "أحب أرشفة المعلومات وتصنيفها لتسهيل الرجوع إليها.", meaning: "ميول <strong>تقليدية (Conventional)</strong>. تخصصات: علم المكتبات والمعلومات.", category: 'C' },
+        { id: 49, text: "ما المادة الدراسية التي كنت تستمتع بها أكثر؟ (اختر الأقرب)", meaning: "الرياضيات/الفيزياء → تحقيقي/واقعي، الأحياء/الكيمياء → تحقيقي، اللغة العربية → فني/اجتماعي.", category: 'X' },
+        { id: 50, text: "ما هو معيارك الأساسي عند اختيار الوظيفة المستقبلية؟", meaning: "الاستقرار المالي → تقليدي/ريادي، مساعدة الآخرين → اجتماعي، الإبداع → فني، التحديات → تحقيقي.", category: 'X' },
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const quizResults = document.getElementById('quizResults');
+    const quizSubmitBtn = document.getElementById('quizSubmitBtn');
+
+    function buildQuiz() {
+        quizContainer.innerHTML = '';
+        questions.forEach(q => {
+            const block = document.createElement('div');
+            block.className = 'quiz-question';
+            block.innerHTML = `
+                <div style="font-weight:700;margin-bottom:0.6rem;">${q.id}. ${q.text}</div>
+                <div class="quiz-options">
+                    ${['لا أوافق بشدة', 'لا أوافق', 'محايد', 'أوافق', 'أوافق بشدة'].map((label, i) => `
+                        <label><input type="radio" name="q${q.id}" value="${i+1}"> ${label}</label>
+                    `).join('')}
+                </div>
+                <div class="meaning-box" id="meaning-${q.id}">${q.meaning}</div>
+            `;
+            block.querySelectorAll('input').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const mb = document.getElementById('meaning-' + q.id);
+                    if (mb) mb.style.display = 'block';
+                });
+            });
+            quizContainer.appendChild(block);
+        });
+    }
+
+    function calculateQuizResults() {
+        const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+        let totalAnswered = 0;
+        questions.forEach(q => {
+            const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+            if (selected && q.category !== 'X') {
+                totalAnswered++;
+                scores[q.category] += parseInt(selected.value);
+            }
+        });
+        if (totalAnswered < 40) {
+            showToast('الرجاء الإجابة على جميع الأسئلة (40 على الأقل)', 'error');
+            return;
+        }
+        const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+        const topThree = sorted.slice(0, 3);
+        const names = {
+            R: 'الواقعي (Realistic) - العمليون',
+            I: 'التحقيقي (Investigative) - المفكرون',
+            A: 'الفني (Artistic) - المبدعون',
+            S: 'الاجتماعي (Social) - المساعدون',
+            E: 'الريادي (Enterprising) - المقنعون',
+            C: 'التقليدي (Conventional) - المنظمون'
+        };
+        const guidance = {
+            R: 'الهندسة، الزراعة، البيئة، التقنية، الطيران.',
+            I: 'الطب، العلوم، الأبحاث، البرمجة، الصيدلة.',
+            A: 'التصميم، الفنون، الإعلام، الموسيقى، العمارة.',
+            S: 'التعليم، الخدمة الاجتماعية، التمريض، علم النفس.',
+            E: 'إدارة الأعمال، القانون، التسويق، ريادة الأعمال.',
+            C: 'المحاسبة، الإدارة المكتبية، التحليل المالي، نظم المعلومات.'
+        };
+        quizResults.classList.remove('hidden');
+        quizResults.innerHTML = `
+            <h3>📊 أبرز ميولك الثلاثة:</h3>
+            <ol style="text-align:right;margin-top:1rem;">
+                ${topThree.map(([code, score]) => `<li><strong>${names[code]}</strong> — ${guidance[code]}</li>`).join('')}
+            </ol>
+            <p style="margin-top:1rem;font-size:0.9rem;color:var(--subtext);">بناءً على نظرية هولاند (RIASEC). ناقش هذه النتائج مع مرشدك الأكاديمي.</p>
+        `;
+        quizResults.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    buildQuiz();
+    quizSubmitBtn.addEventListener('click', calculateQuizResults);
+
+    // ==================== التنقل من الشعار ====================
+    document.querySelector('.logo-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo('home');
+    });
+
+    console.log('✅ نِسبتي Nesbati جاهز للاستخدام.');
+    console.log('👨‍💻 صُنع بواسطة: حكيم بن فهد الرشيد');
+    console.log('📊 تم تحديث بيانات الجامعات لتشمل 29 جامعة مع مئات التخصصات.');
+})();
+</script>
+</body>
+  </html>
